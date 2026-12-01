@@ -1,7 +1,7 @@
 {
  "id": "nginx-config-auditor",
- "last_full": "2026-11-24",
- "sha": "c6c37fa82ec43a7598792a092e23d752860a2e61",
+ "last_full": "2026-12-01",
+ "sha": "19ca414a3920665fe44a2b3f42ea892481b130cf",
  "survivors": [
   "nginx_config_auditor.x__contexts__mutmut_1",
   "nginx_config_auditor.x__contexts__mutmut_33",
@@ -40,6 +40,7 @@
   "nginx_config_auditor.x__main__mutmut_138",
   "nginx_config_auditor.x__main__mutmut_163",
   "nginx_config_auditor.x__main__mutmut_169",
+  "nginx_config_auditor.x__main__mutmut_173",
   "nginx_config_auditor.x__main__mutmut_175",
   "nginx_config_auditor.x__main__mutmut_176",
   "nginx_config_auditor.x__main__mutmut_185",
@@ -78,6 +79,7 @@
   "nginx_config_auditor.x_docker_dump__mutmut_11",
   "nginx_config_auditor.x_docker_dump__mutmut_21",
   "nginx_config_auditor.x_docker_dump__mutmut_23",
+  "nginx_config_auditor.x_docker_dump__mutmut_6",
   "nginx_config_auditor.x_docker_extract__mutmut_12",
   "nginx_config_auditor.x_docker_extract__mutmut_2",
   "nginx_config_auditor.x_docker_extract__mutmut_25",
