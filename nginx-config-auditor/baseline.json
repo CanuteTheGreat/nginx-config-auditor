@@ -1,6 +1,6 @@
 {
  "id": "nginx-config-auditor",
- "last_full": "2026-12-15",
+ "last_full": "2026-12-22",
  "sha": "19ca414a3920665fe44a2b3f42ea892481b130cf",
  "survivors": [
   "nginx_config_auditor.x__contexts__mutmut_1",
