@@ -28,13 +28,13 @@ same classes of problems [gixy](https://github.com/yandex/gixy) looks for.
 
 ```sh
 pipx install git+https://git.canutethegreat.com/CanuteTheGreat/nginx-config-auditor.git        # latest release branch; puts `nginx-config-auditor` on PATH
-pipx install git+https://git.canutethegreat.com/CanuteTheGreat/nginx-config-auditor.git@v2.0.0  # a pinned release
+pipx install git+https://git.canutethegreat.com/CanuteTheGreat/nginx-config-auditor.git@v2.1.0  # a pinned release
 brew install canutethegreat/errant-tools/nginx-config-auditor   # after: brew tap canutethegreat/errant-tools https://git.canutethegreat.com/CanuteTheGreat/homebrew-errant-tools
 scoop install errant-tools/nginx-config-auditor                 # after: scoop bucket add errant-tools https://git.canutethegreat.com/CanuteTheGreat/scoop-errant-tools
 ```
 
 Or download the single file (stdlib-only Python 3.8+) and run it directly:
-`curl -fsSLO https://errant.solutions/downloads/nginx_config_auditor.py && python3 nginx_config_auditor.py --help`.
+`curl -fsSLO https://errant.solutions/downloads/nginx-config-auditor.py && python3 nginx-config-auditor.py --help`.
 Every [release](https://git.canutethegreat.com/CanuteTheGreat/nginx-config-auditor/releases) has a changelog, the wheel, the sdist and a `SHA256SUMS` file.
 The checksums are signed (`SHA256SUMS.asc`). Verify: `gpg --verify SHA256SUMS.asc SHA256SUMS` (key: https://errant.solutions/signing-key.asc, fingerprint `5439 3549 39B9 C055 2A68  E9BB E323 A6A3 AC0A 6506`, also in `keys/release-signing.asc`).
 Not on PyPI yet, so plain `pipx install nginx-config-auditor` doesn't work until it's published there.
@@ -47,9 +47,22 @@ nginx-config-auditor /etc/nginx/                    # nginx.conf there if presen
 sudo nginx-config-auditor --local                   # runs `nginx -T` and audits exactly what nginx loaded
 nginx -T | nginx-config-auditor --dump -            # or a saved dump file
 nginx-config-auditor --docker my-nginx-container    # `nginx -T` inside it (docker cp of /etc/nginx as fallback)
-nginx-config-auditor /etc/nginx/ --json --min-severity MEDIUM
+nginx-config-auditor /etc/nginx/ --json --min-severity medium   # upper case works too
 nginx-config-auditor /etc/nginx/ --fail-on medium   # CI gate
 ```
+
+## Options
+
+| Option | Meaning |
+|---|---|
+| `PATH`, `--local`, `--dump FILE`, `--docker CONTAINER` | the target: exactly one of them (no arguments at all prints the help and exits 2) |
+| `--json` | one JSON document on stdout instead of text |
+| `-q`, `--quiet` | nothing on stdout, only the exit code (and errors on stderr) |
+| `--min-severity LEVEL` | only show findings at or above `high`, `medium`, `low` or `info` (any case; default `info`). It only filters the output, the exit code looks at every finding |
+| `--fail-on LEVEL` | `high` (default), `medium`, `low` or `never`: exit 1 when a finding is at that severity or worse, `never` always exits 0 for findings. INFO findings never fail. There are no older value names to map: the values are the same as before 2.1.0 |
+
+This tool reads local files, `nginx -T` and `docker`; it opens no network connection, so it has no timeout option.
+Typos are caught (`did you mean ...?`) and options cannot be abbreviated.
 
 ## Exit codes and JSON output
 
@@ -60,8 +73,10 @@ Exit codes (same convention as every Errant Solutions tool), per the shared cont
 |---|---|
 | 0 | no finding at or above `--fail-on` (default `high`) |
 | 1 | at least one |
-| 2 | usage error, nothing to scan, a parse error, or `nginx -T`/docker failed (legacy: these were always 2 here, so they stay 2 instead of the contract's 3) |
-| 3 | unexpected internal error (message on stderr, never a traceback) |
+| 2 | usage error, nothing to scan, a parse error, or `nginx -T`/docker failed (legacy: these were always 2 here, so they stay 2 instead of the contract's 3; legacy codes are removed in the next major version, not before 2027-07-01) |
+| 3 | unexpected internal error (one `error:` line on stderr, never a traceback) |
+
+Every error is one line on stderr: `nginx-config-auditor: error: <what happened> (<what to do>)`.
 
 `--json` prints exactly one JSON object: `schema_version` (1), `tool`, `version`, `exit_code` and
 `results` (the list of findings). Since 2.0.0 the findings are under `results`; before that the

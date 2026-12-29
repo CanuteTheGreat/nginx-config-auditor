@@ -174,9 +174,10 @@
   },
   {
    "id": "json-min-severity",
-   "text": "nginx-config-auditor /etc/nginx/ --json --min-severity MEDIUM",
+   "text": "nginx-config-auditor /etc/nginx/ --json --min-severity medium",
    "tests": [
-    "tests/test_nginx_config_auditor.py::TestCli::test_directory_scan_min_severity_and_text"
+    "tests/test_nginx_config_auditor.py::TestCli::test_directory_scan_min_severity_and_text",
+    "tests/test_cli_standard.py::TestMinSeverityCase::test_lower_and_upper_case_give_the_same_report"
    ],
    "flags": [
     "--json",
@@ -190,7 +191,8 @@
     "tests/test_nginx_config_auditor.py::TestMergedConfig::test_gixy_style_checks",
     "tests/test_nginx_config_auditor.py::TestChecks::test_hardened_config_is_clean",
     "tests/test_nginx_config_auditor.py::TestMergedConfig::test_parse_errors_exit_2",
-    "tests/test_nginx_config_auditor.py::TestCli::test_usage_errors"
+    "tests/test_nginx_config_auditor.py::TestCli::test_usage_errors",
+    "tests/test_cli_standard.py::TestFailOn::test_every_value_gives_the_documented_exit_code"
    ],
    "flags": [
     "--fail-on"
@@ -236,7 +238,7 @@
   },
   {
    "id": "install-download",
-   "text": "https://errant.solutions/downloads/nginx_config_auditor.py",
+   "text": "https://errant.solutions/downloads/nginx-config-auditor.py",
    "tests": [
     "ci/install-channels.sh#https://errant.solutions/downloads/$FILE"
    ]
@@ -259,7 +261,7 @@
   },
   {
    "id": "cli-contract-exit-codes",
-   "text": "| 3 | unexpected internal error (message on stderr, never a traceback) |",
+   "text": "| 3 | unexpected internal error (one `error:` line on stderr, never a traceback) |",
    "tests": [
     "tests/test_cli_contract.py::TestExitCodes::test_unexpected_error_exits_3_not_a_traceback",
     "tests/test_cli_contract.py::TestExitCodes::test_missing_nginx_binary_is_legacy_exit_2",

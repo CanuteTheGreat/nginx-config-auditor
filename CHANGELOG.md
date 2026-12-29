@@ -2,6 +2,29 @@
 
 All notable changes. Versions are git tags; each tag has a Forgejo release with checksums.
 
+## 2.1.0 - 2026-12-29
+
+Errant command-line standard (docs/CLI-STANDARD.md).
+
+### Changed
+
+- `--help` is rewritten: one-line summary, option groups (Target, Output, Failing), examples, one exit-code
+  table, at most 80 columns wide.
+- `--min-severity` accepts lower and upper case (`high` and `HIGH`).
+- Every error is one line `nginx-config-auditor: error: <what> (<what to do>)` on stderr (before: `ERROR --`,
+  `parse error --`, `unexpected error --`, bare `path not found`). Still exit 2 for usage, input, parse and
+  `nginx -T`/docker failures (legacy codes are removed in the next major version, not before 2027-07-01) and 3
+  for unexpected errors.
+- A mistyped option or value says `did you mean ...?`; options can no longer be abbreviated (`--min-sev` is an error).
+- Giving two targets, or none, is a usage error with a message; no arguments at all prints the help on stderr and
+  exits 2 (as before).
+- `--fail-on` is unchanged (`high` default, `medium`, `low`, `never`); the mapping is now documented in `--help` and the README.
+- The download name is the command name: `nginx-config-auditor.py`.
+
+### Fixed
+
+- `--dump FILE` left the file open until exit (a ResourceWarning).
+
 ## 2.0.0 - 2026-11-23
 
 Shared CLI contract (docs/CLI-CONTRACT.md).

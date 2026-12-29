@@ -79,7 +79,7 @@ class TestExitCodes(ContractBase):
     def test_unknown_flag_exits_2_with_empty_stdout(self):
         rc, out, err = self.cli("--no-such-flag")
         self.assertEqual((rc, out), (2, ""))
-        self.assertIn("unrecognized arguments", err)
+        self.assertIn("unknown option --no-such-flag", err)
 
     def test_missing_required_argument_exits_2(self):
         rc, out, err = self.cli()
@@ -94,7 +94,8 @@ class TestExitCodes(ContractBase):
     def test_missing_dump_file_exits_2(self):
         rc, out, err = self.cli("--dump", os.path.join(self.dir, "nope.txt"))
         self.assertEqual((rc, out), (2, ""))
-        self.assertIn("ERROR", err)
+        self.assertIn("nginx-config-auditor: error: ", err)
+        self.assertIn("No such file", err)
 
     def test_unparseable_config_exits_2(self):
         rc, out, err = self.cli(self.broken)
@@ -123,7 +124,7 @@ class TestExitCodes(ContractBase):
             "n.scan_paths = boom\nsys.exit(n.main(sys.argv[1:]))\n") % ROOT)
         rc, out, err = run_cli(wrapper, [self.clean, "--json"])
         self.assertEqual((rc, out), (3, ""))
-        self.assertIn("unexpected error -- ValueError: kaboom", err)
+        self.assertIn("error: unexpected ValueError: kaboom", err)
         self.assertNotIn("Traceback", err)
 
     def test_fail_on_never_exits_0_with_findings(self):

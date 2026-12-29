@@ -766,7 +766,9 @@ EXPECTED = {'anon_of': [['ADH', 'AECDH'], ['ADH'], ['AECDH'], ['AECDH'], ['AECDH
                    '         no explicit ssl_protocols directive found (nginx defaults apply)\n'
                    '\n',
                    ''],
- 'cli_docker_cp_fail': [2, '', 'nginx-config-auditor: ERROR -- docker cp failed: cp denied\n\n'],
+ 'cli_docker_cp_fail': [2, '',
+    'nginx-config-auditor: error: docker cp failed: cp denied\n'
+    ' (check the target and that nginx or docker works; see --help)\n'],
  'cli_docker_dump': [1,
                      'nginx-config-auditor: scanned 3 file(s), 7 finding(s)\n'
                      '\n'
@@ -796,11 +798,18 @@ EXPECTED = {'anon_of': [['ADH', 'AECDH'], ['ADH'], ['AECDH'], ['AECDH'], ['AECDH
                      '         no explicit ssl_protocols directive found (nginx defaults apply)\n'
                      '\n',
                      ''],
- 'cli_docker_nocontainer': [2, '', 'nginx-config-auditor: ERROR -- docker failed: Error: No such container: nginx\n'],
- 'cli_docker_nodocker': [2, '', "nginx-config-auditor: ERROR -- docker failed: [Errno 2] No such file or directory: 'docker'\n"],
- 'cli_docker_notrunning': [2, '', 'nginx-config-auditor: ERROR -- docker failed: Error response: container x is not running\n'],
+ 'cli_docker_nocontainer': [2, '',
+    'nginx-config-auditor: error: docker failed: Error: No such container: nginx (check the target and that nginx or '
+    'docker works; see --help)\n'],
+ 'cli_docker_nodocker': [2, '',
+    "nginx-config-auditor: error: docker failed: [Errno 2] No such file or directory: 'docker' (check the target and that "
+    'nginx or docker works; see --help)\n'],
+ 'cli_docker_notrunning': [2, '',
+    'nginx-config-auditor: error: docker failed: Error response: container x is not running (check the target and that '
+    'nginx or docker works; see --help)\n'],
  'cli_dump_bad': [2, '',
-                  "nginx-config-auditor: parse error -- not an `nginx -T` dump (no '# configuration file ...:' headers)\n"],
+    "nginx-config-auditor: error: parse error: not an `nginx -T` dump (no '# configuration file ...:' headers) (fix the "
+    'config syntax, `nginx -t` shows the same problem)\n'],
  'cli_dump_file': [1,
                    'nginx-config-auditor: scanned 3 file(s), 7 finding(s)\n'
                    '\n'
@@ -830,7 +839,9 @@ EXPECTED = {'anon_of': [['ADH', 'AECDH'], ['ADH'], ['AECDH'], ['AECDH'], ['AECDH
                    '         no explicit ssl_protocols directive found (nginx defaults apply)\n'
                    '\n',
                    ''],
- 'cli_dump_missing': [2, '', "nginx-config-auditor: ERROR -- [Errno 2] No such file or directory: '<D>/absent.txt'\n"],
+ 'cli_dump_missing': [2, '',
+    "nginx-config-auditor: error: [Errno 2] No such file or directory: '<D>/absent.txt' (check the target and that nginx "
+    'or docker works; see --help)\n'],
  'cli_dump_stdin': [1,
                     'nginx-config-auditor: scanned 3 file(s), 7 finding(s)\n'
                     '\n'
@@ -860,7 +871,9 @@ EXPECTED = {'anon_of': [['ADH', 'AECDH'], ['ADH'], ['AECDH'], ['AECDH'], ['AECDH
                     '         no explicit ssl_protocols directive found (nginx defaults apply)\n'
                     '\n',
                     ''],
- 'cli_empty': [2, '', 'no .conf files found under <D>/empty\n'],
+ 'cli_empty': [['exit', 2], '',
+    'nginx-config-auditor: error: no .conf files found under <D>/empty (point it at nginx.conf or a directory with .conf '
+    'files)\n'],
  'cli_fail_high_bare': 0,
  'cli_fail_high_everything': 1,
  'cli_fail_high_hsts_long': 0,
@@ -882,76 +895,74 @@ EXPECTED = {'anon_of': [['ADH', 'AECDH'], ['ADH'], ['AECDH'], ['AECDH'], ['AECDH
  'cli_fail_never_listen_variants': 0,
  'cli_fail_never_origin': 0,
  'cli_json_file': [0,
-                   '{\n'
-                   '  "schema_version": 1,\n'
-                   '  "tool": "nginx-config-auditor",\n'
-                   '  "version": "2.0.0",\n'
-                   '  "exit_code": 0,\n'
-                   '  "results": [\n'
-                   '    {\n'
-                   '      "file": "<D>/solo.conf",\n'
-                   '      "line": null,\n'
-                   '      "severity": "MEDIUM",\n'
-                   '      "rule": "missing_header",\n'
-                   '      "message": "no add_header for Strict-Transport-Security found (no server blocks here to check '
-                   'inheritance against)"\n'
-                   '    },\n'
-                   '    {\n'
-                   '      "file": "<D>/solo.conf",\n'
-                   '      "line": null,\n'
-                   '      "severity": "MEDIUM",\n'
-                   '      "rule": "missing_header",\n'
-                   '      "message": "no add_header for X-Content-Type-Options found (no server blocks here to check '
-                   'inheritance against)"\n'
-                   '    },\n'
-                   '    {\n'
-                   '      "file": "<D>/solo.conf",\n'
-                   '      "line": null,\n'
-                   '      "severity": "MEDIUM",\n'
-                   '      "rule": "missing_header",\n'
-                   '      "message": "no add_header for X-Frame-Options found (no server blocks here to check inheritance '
-                   'against)"\n'
-                   '    },\n'
-                   '    {\n'
-                   '      "file": "<D>/solo.conf",\n'
-                   '      "line": null,\n'
-                   '      "severity": "MEDIUM",\n'
-                   '      "rule": "missing_header",\n'
-                   '      "message": "no add_header for Content-Security-Policy found (no server blocks here to check '
-                   'inheritance against)"\n'
-                   '    },\n'
-                   '    {\n'
-                   '      "file": "<D>/solo.conf",\n'
-                   '      "line": null,\n'
-                   '      "severity": "MEDIUM",\n'
-                   '      "rule": "missing_header",\n'
-                   '      "message": "no add_header for Referrer-Policy found (no server blocks here to check inheritance '
-                   'against)"\n'
-                   '    },\n'
-                   '    {\n'
-                   '      "file": "<D>/solo.conf",\n'
-                   '      "line": 1,\n'
-                   '      "severity": "MEDIUM",\n'
-                   '      "rule": "root_alias_slash",\n'
-                   '      "message": "root / ; serves entire filesystem root -- almost certainly unintended"\n'
-                   '    },\n'
-                   '    {\n'
-                   '      "file": "<D>/solo.conf",\n'
-                   '      "line": null,\n'
-                   '      "severity": "LOW",\n'
-                   '      "rule": "server_tokens_default",\n'
-                   '      "message": "server_tokens not set -- nginx defaults to \'on\' (version disclosure)"\n'
-                   '    },\n'
-                   '    {\n'
-                   '      "file": "<D>/solo.conf",\n'
-                   '      "line": null,\n'
-                   '      "severity": "INFO",\n'
-                   '      "rule": "ssl_protocols_unset",\n'
-                   '      "message": "no explicit ssl_protocols directive found (nginx defaults apply)"\n'
-                   '    }\n'
-                   '  ]\n'
-                   '}\n',
-                   ''],
+    '{\n'
+    '  "schema_version": 1,\n'
+    '  "tool": "nginx-config-auditor",\n'
+    '  "version": "2.1.0",\n'
+    '  "exit_code": 0,\n'
+    '  "results": [\n'
+    '    {\n'
+    '      "file": "<D>/solo.conf",\n'
+    '      "line": null,\n'
+    '      "severity": "MEDIUM",\n'
+    '      "rule": "missing_header",\n'
+    '      "message": "no add_header for Strict-Transport-Security found (no server blocks here to check inheritance '
+    'against)"\n'
+    '    },\n'
+    '    {\n'
+    '      "file": "<D>/solo.conf",\n'
+    '      "line": null,\n'
+    '      "severity": "MEDIUM",\n'
+    '      "rule": "missing_header",\n'
+    '      "message": "no add_header for X-Content-Type-Options found (no server blocks here to check inheritance '
+    'against)"\n'
+    '    },\n'
+    '    {\n'
+    '      "file": "<D>/solo.conf",\n'
+    '      "line": null,\n'
+    '      "severity": "MEDIUM",\n'
+    '      "rule": "missing_header",\n'
+    '      "message": "no add_header for X-Frame-Options found (no server blocks here to check inheritance against)"\n'
+    '    },\n'
+    '    {\n'
+    '      "file": "<D>/solo.conf",\n'
+    '      "line": null,\n'
+    '      "severity": "MEDIUM",\n'
+    '      "rule": "missing_header",\n'
+    '      "message": "no add_header for Content-Security-Policy found (no server blocks here to check inheritance '
+    'against)"\n'
+    '    },\n'
+    '    {\n'
+    '      "file": "<D>/solo.conf",\n'
+    '      "line": null,\n'
+    '      "severity": "MEDIUM",\n'
+    '      "rule": "missing_header",\n'
+    '      "message": "no add_header for Referrer-Policy found (no server blocks here to check inheritance against)"\n'
+    '    },\n'
+    '    {\n'
+    '      "file": "<D>/solo.conf",\n'
+    '      "line": 1,\n'
+    '      "severity": "MEDIUM",\n'
+    '      "rule": "root_alias_slash",\n'
+    '      "message": "root / ; serves entire filesystem root -- almost certainly unintended"\n'
+    '    },\n'
+    '    {\n'
+    '      "file": "<D>/solo.conf",\n'
+    '      "line": null,\n'
+    '      "severity": "LOW",\n'
+    '      "rule": "server_tokens_default",\n'
+    '      "message": "server_tokens not set -- nginx defaults to \'on\' (version disclosure)"\n'
+    '    },\n'
+    '    {\n'
+    '      "file": "<D>/solo.conf",\n'
+    '      "line": null,\n'
+    '      "severity": "INFO",\n'
+    '      "rule": "ssl_protocols_unset",\n'
+    '      "message": "no explicit ssl_protocols directive found (nginx defaults apply)"\n'
+    '    }\n'
+    '  ]\n'
+    '}\n',
+    ''],
  'cli_local': [1,
                'nginx-config-auditor: scanned 3 file(s), 5 finding(s)\n'
                '\n'
@@ -975,8 +986,12 @@ EXPECTED = {'anon_of': [['ADH', 'AECDH'], ['ADH'], ['AECDH'], ['AECDH'], ['AECDH
                'inherited from http)\n'
                '\n',
                ''],
- 'cli_local_fail': [2, '', 'nginx-config-auditor: ERROR -- `nginx -T` failed: boom: cannot open\n'],
- 'cli_local_missing': [2, '', 'nginx-config-auditor: ERROR -- `nginx` not found on PATH (try /usr/sbin, or run as root)\n'],
+ 'cli_local_fail': [2, '',
+    'nginx-config-auditor: error: `nginx -T` failed: boom: cannot open (check the target and that nginx or docker works; '
+    'see --help)\n'],
+ 'cli_local_missing': [2, '',
+    'nginx-config-auditor: error: `nginx` not found on PATH (try /usr/sbin, or run as root) (check the target and that '
+    'nginx or docker works; see --help)\n'],
  'cli_min_high': [1,
                   'nginx-config-auditor: scanned 3 file(s), 1 finding(s)\n'
                   '\n'
@@ -1033,69 +1048,61 @@ EXPECTED = {'anon_of': [['ADH', 'AECDH'], ['ADH'], ['AECDH'], ['AECDH'], ['AECDH
                     'headers inherited from http)\n'
                     '\n',
                     ''],
- 'cli_missing': [2, '', 'path not found: <D>/nope\n'],
- 'cli_noargs': [2,
-                '',
-                'usage: nginx-config-auditor [-h] [--version] [--docker CONTAINER] [--local]\n'
-                '                            [--dump FILE] [--json] [-q]\n'
-                '                            [--min-severity {HIGH,MEDIUM,LOW,INFO}]\n'
-                '                            [--fail-on {high,medium,low,never}]\n'
-                '                            [path]\n'
-                '\n'
-                'nginx-config-auditor: a small, free, stdlib-only static analyzer for nginx\n'
-                'configuration. It parses the config the way nginx does -- blocks, quoting,\n'
-                'and `include` directives followed (globs too) -- so headers or TLS settings\n'
-                'set in an included file count for the servers that include them, and checks\n'
-                'are made per server and per location on the merged tree.\n'
-                '\n'
-                'Usage:\n'
-                '    nginx-config-auditor /etc/nginx/nginx.conf       # follows every include\n'
-                '    nginx-config-auditor /etc/nginx/                 # uses nginx.conf there; else each *.conf\n'
-                '    nginx-config-auditor --local                     # audits `nginx -T` output on this host\n'
-                "    nginx-config-auditor --dump nginx-T.txt          # a saved `nginx -T` dump ('-' = stdin)\n"
-                '    nginx-config-auditor --docker <container>        # `nginx -T` inside the container (docker cp '
-                'fallback)\n'
-                '\n'
-                'Checks include weak ssl_protocols/ssl_ciphers, autoindex, server_tokens,\n'
-                'missing security headers per server (http-level headers inherited the way\n'
-                'nginx inherits them), add_header in a location silently dropping inherited\n'
-                'security headers, security headers without `always`, alias path traversal\n'
-                '(location without trailing slash + alias with one), `valid_referers none`,\n'
-                'Host taken from $http_host, $uri/$document_uri in response headers (header\n'
-                'splitting), multi-line header values and unanchored Origin/Referer regexes.\n'
-                '\n'
-                'No dependencies beyond the Python 3 standard library. Read-only: never\n'
-                'modifies any file it scans.\n'
-                '\n'
-                'Exit codes (shared CLI contract, docs/CLI-CONTRACT.md): 0 = no finding at or above --fail-on\n'
-                '(default: high), 1 = at least one, 2 = usage error, nothing to scan, parse error, or\n'
-                '`nginx -T`/docker failed (legacy: these were always 2), 3 = unexpected internal error.\n'
-                '--json prints one object (schema_version, tool, version, exit_code, results); --quiet/-q\n'
-                'prints nothing on stdout.\n'
-                '\n'
-                'positional arguments:\n'
-                '  path                  config file or directory to scan\n'
-                '\n'
-                'options:\n'
-                '  -h, --help            show this help message and exit\n'
-                "  --version             show program's version number and exit\n"
-                '  --docker CONTAINER    audit the config of this running container (nginx -T,\n'
-                '                        or docker cp of /etc/nginx)\n'
-                '  --local               run `nginx -T` on this host and audit the merged\n'
-                '                        config\n'
-                "  --dump FILE           audit saved `nginx -T` output ('-' for stdin)\n"
-                '  --json                output findings as JSON instead of text\n'
-                '  -q, --quiet           print nothing on stdout (exit code only)\n'
-                '  --min-severity {HIGH,MEDIUM,LOW,INFO}\n'
-                '                        only show findings at or above this severity\n'
-                '  --fail-on {high,medium,low,never}\n'
-                '                        lowest severity that makes the exit code 1 (default:\n'
-                '                        high)\n'
-                '\n'
-                'exit codes: 0 clean, 1 findings at or above --fail-on, 2 usage/input/parse/nginx or docker failure '
-                '(legacy), 3 unexpected error\n'],
+ 'cli_missing': [['exit', 2], '', 'nginx-config-auditor: error: path not found: <D>/nope (check the path)\n'],
+ 'cli_noargs': [['exit', 2], '',
+    'usage: nginx-config-auditor [-h] [--version] [--docker CONTAINER] [--local]\n'
+    '                            [--dump FILE] [--json] [-q]\n'
+    '                            [--min-severity {HIGH,MEDIUM,LOW,INFO}]\n'
+    '                            [--fail-on {high,medium,low,never}]\n'
+    '                            [path]\n'
+    '\n'
+    'Audit nginx configuration for insecure settings, on the merged include tree.\n'
+    '\n'
+    'options:\n'
+    '  -h, --help            show this help message and exit\n'
+    "  --version             show program's version number and exit\n"
+    '\n'
+    'Target:\n'
+    '  path                  config file or directory to scan\n'
+    '  --docker CONTAINER    audit the config of this running container (nginx -T,\n'
+    '                        or docker cp of /etc/nginx)\n'
+    '  --local               run `nginx -T` on this host and audit the merged\n'
+    '                        config\n'
+    "  --dump FILE           audit saved `nginx -T` output ('-' for stdin)\n"
+    '\n'
+    'Output:\n'
+    '  --json                output findings as JSON instead of text\n'
+    '  -q, --quiet           print nothing on stdout (exit code only)\n'
+    '  --min-severity {HIGH,MEDIUM,LOW,INFO}\n'
+    '                        only show findings at or above this severity, in any\n'
+    '                        case (default INFO)\n'
+    '\n'
+    'Failing:\n'
+    '  --fail-on {high,medium,low,never}\n'
+    '                        exit 1 when a finding is at or above this severity;\n'
+    '                        never = always exit 0 for findings (default high).\n'
+    '\n'
+    'Examples:\n'
+    '  $ nginx-config-auditor /etc/nginx/nginx.conf\n'
+    '  $ sudo nginx-config-auditor --local --min-severity medium\n'
+    '  $ nginx -T | nginx-config-auditor --dump -\n'
+    '  $ nginx-config-auditor /etc/nginx/ --fail-on medium\n'
+    '\n'
+    'Failing:\n'
+    '  --fail-on high (the default) exits 1 when a HIGH finding exists, medium when\n'
+    '  a MEDIUM or HIGH one does, low for LOW and above, never always exits 0 for\n'
+    '  findings. INFO findings never fail. --min-severity only filters the output,\n'
+    '  the exit code looks at every finding.\n'
+    '\n'
+    'Exit codes:\n'
+    '  0  no finding at or above --fail-on\n'
+    '  1  at least one finding at or above --fail-on\n'
+    '  2  usage or input error: nothing to scan, parse error, or `nginx -T` or\n'
+    '     docker failed (legacy code, kept for existing scripts)\n'
+    '  3  unexpected error\n'],
  'cli_parse_error': [2, '',
-                     "nginx-config-auditor: parse error -- <D>/broken.conf: unexpected end of file, a '{' is not closed\n"],
+    "nginx-config-auditor: error: parse error: <D>/broken.conf: unexpected end of file, a '{' is not closed (fix the "
+    'config syntax, `nginx -t` shows the same problem)\n'],
  'cli_text_dir': [1,
                   'nginx-config-auditor: scanned 3 file(s), 11 finding(s)\n'
                   '\n'
@@ -1137,67 +1144,10 @@ EXPECTED = {'anon_of': [['ADH', 'AECDH'], ['ADH'], ['AECDH'], ['AECDH'], ['AECDH
                   '         not included from nginx.conf, so not active (not audited)\n'
                   '\n',
                   ''],
- 'cli_two': [2,
-             '',
-             'usage: nginx-config-auditor [-h] [--version] [--docker CONTAINER] [--local]\n'
-             '                            [--dump FILE] [--json] [-q]\n'
-             '                            [--min-severity {HIGH,MEDIUM,LOW,INFO}]\n'
-             '                            [--fail-on {high,medium,low,never}]\n'
-             '                            [path]\n'
-             '\n'
-             'nginx-config-auditor: a small, free, stdlib-only static analyzer for nginx\n'
-             'configuration. It parses the config the way nginx does -- blocks, quoting,\n'
-             'and `include` directives followed (globs too) -- so headers or TLS settings\n'
-             'set in an included file count for the servers that include them, and checks\n'
-             'are made per server and per location on the merged tree.\n'
-             '\n'
-             'Usage:\n'
-             '    nginx-config-auditor /etc/nginx/nginx.conf       # follows every include\n'
-             '    nginx-config-auditor /etc/nginx/                 # uses nginx.conf there; else each *.conf\n'
-             '    nginx-config-auditor --local                     # audits `nginx -T` output on this host\n'
-             "    nginx-config-auditor --dump nginx-T.txt          # a saved `nginx -T` dump ('-' = stdin)\n"
-             '    nginx-config-auditor --docker <container>        # `nginx -T` inside the container (docker cp '
-             'fallback)\n'
-             '\n'
-             'Checks include weak ssl_protocols/ssl_ciphers, autoindex, server_tokens,\n'
-             'missing security headers per server (http-level headers inherited the way\n'
-             'nginx inherits them), add_header in a location silently dropping inherited\n'
-             'security headers, security headers without `always`, alias path traversal\n'
-             '(location without trailing slash + alias with one), `valid_referers none`,\n'
-             'Host taken from $http_host, $uri/$document_uri in response headers (header\n'
-             'splitting), multi-line header values and unanchored Origin/Referer regexes.\n'
-             '\n'
-             'No dependencies beyond the Python 3 standard library. Read-only: never\n'
-             'modifies any file it scans.\n'
-             '\n'
-             'Exit codes (shared CLI contract, docs/CLI-CONTRACT.md): 0 = no finding at or above --fail-on\n'
-             '(default: high), 1 = at least one, 2 = usage error, nothing to scan, parse error, or\n'
-             '`nginx -T`/docker failed (legacy: these were always 2), 3 = unexpected internal error.\n'
-             '--json prints one object (schema_version, tool, version, exit_code, results); --quiet/-q\n'
-             'prints nothing on stdout.\n'
-             '\n'
-             'positional arguments:\n'
-             '  path                  config file or directory to scan\n'
-             '\n'
-             'options:\n'
-             '  -h, --help            show this help message and exit\n'
-             "  --version             show program's version number and exit\n"
-             '  --docker CONTAINER    audit the config of this running container (nginx -T,\n'
-             '                        or docker cp of /etc/nginx)\n'
-             '  --local               run `nginx -T` on this host and audit the merged\n'
-             '                        config\n'
-             "  --dump FILE           audit saved `nginx -T` output ('-' for stdin)\n"
-             '  --json                output findings as JSON instead of text\n'
-             '  -q, --quiet           print nothing on stdout (exit code only)\n'
-             '  --min-severity {HIGH,MEDIUM,LOW,INFO}\n'
-             '                        only show findings at or above this severity\n'
-             '  --fail-on {high,medium,low,never}\n'
-             '                        lowest severity that makes the exit code 1 (default:\n'
-             '                        high)\n'
-             '\n'
-             'exit codes: 0 clean, 1 findings at or above --fail-on, 2 usage/input/parse/nginx or docker failure '
-             '(legacy), 3 unexpected error\n'],
- 'cli_version': [['exit', 0], 'nginx-config-auditor 2.0.0\n', ''],
+ 'cli_two': [['exit', 2], '',
+    'nginx-config-auditor: error: give exactly one of: a path, --docker, --local or --dump (run `nginx-config-auditor '
+    '--help`)\n'],
+ 'cli_version': [['exit', 0], 'nginx-config-auditor 2.1.0\n', ''],
  'deep_findings': [['/d33.conf', None, 'MEDIUM', 'include_loop', 'include loop or nesting deeper than 32 levels']],
  'deep_read': 33,
  'deep_tree': ['n32', 'n31', 'n30', 'n29', 'n28', 'n27', 'n26', 'n25', 'n24', 'n23', 'n22', 'n21', 'n20', 'n19', 'n18', 'n17',
@@ -1210,32 +1160,21 @@ EXPECTED = {'anon_of': [['ADH', 'AECDH'], ['ADH'], ['AECDH'], ['AECDH'], ['AECDH
  'find_files': ['<D>/alone/one.conf', '<D>/alone/two.conf', '<D>/conf.d/a.conf', '<D>/conf.d/b.conf', '<D>/nginx.conf',
                 '<D>/solo.conf', '<D>/stray.conf', '<D>/solo.conf'],
  'help': ('usage: nginx-config-auditor [-h] [--version] [--docker CONTAINER] [--local] [--dump FILE] [--json] [-q] '
-          '[--min-severity {HIGH,MEDIUM,LOW,INFO}] [--fail-on {high,medium,low,never}] [path] nginx-config-auditor: a '
-          'small, free, stdlib-only static analyzer for nginx configuration. It parses the config the way nginx does '
-          '-- blocks, quoting, and `include` directives followed (globs too) -- so headers or TLS settings set in an '
-          'included file count for the servers that include them, and checks are made per server and per location on '
-          'the merged tree. Usage: nginx-config-auditor /etc/nginx/nginx.conf # follows every include '
-          'nginx-config-auditor /etc/nginx/ # uses nginx.conf there; else each *.conf nginx-config-auditor --local # '
-          'audits `nginx -T` output on this host nginx-config-auditor --dump nginx-T.txt # a saved `nginx -T` dump '
-          "('-' = stdin) nginx-config-auditor --docker <container> # `nginx -T` inside the container (docker cp "
-          'fallback) Checks include weak ssl_protocols/ssl_ciphers, autoindex, server_tokens, missing security '
-          'headers per server (http-level headers inherited the way nginx inherits them), add_header in a location '
-          'silently dropping inherited security headers, security headers without `always`, alias path traversal '
-          '(location without trailing slash + alias with one), `valid_referers none`, Host taken from $http_host, '
-          '$uri/$document_uri in response headers (header splitting), multi-line header values and unanchored '
-          'Origin/Referer regexes. No dependencies beyond the Python 3 standard library. Read-only: never modifies '
-          'any file it scans. Exit codes (shared CLI contract, docs/CLI-CONTRACT.md): 0 = no finding at or above '
-          '--fail-on (default: high), 1 = at least one, 2 = usage error, nothing to scan, parse error, or `nginx '
-          '-T`/docker failed (legacy: these were always 2), 3 = unexpected internal error. --json prints one object '
-          '(schema_version, tool, version, exit_code, results); --quiet/-q prints nothing on stdout. positional '
-          'arguments: path config file or directory to scan -h, --help show this help message and exit --version show '
-          "program's version number and exit --docker CONTAINER audit the config of this running container (nginx -T, "
-          'or docker cp of /etc/nginx) --local run `nginx -T` on this host and audit the merged config --dump FILE '
-          "audit saved `nginx -T` output ('-' for stdin) --json output findings as JSON instead of text -q, --quiet "
-          'print nothing on stdout (exit code only) --min-severity {HIGH,MEDIUM,LOW,INFO} only show findings at or '
-          'above this severity --fail-on {high,medium,low,never} lowest severity that makes the exit code 1 (default: '
-          'high) exit codes: 0 clean, 1 findings at or above --fail-on, 2 usage/input/parse/nginx or docker failure '
-          '(legacy), 3 unexpected error'),
+    '[--min-severity {HIGH,MEDIUM,LOW,INFO}] [--fail-on {high,medium,low,never}] [path] Audit nginx configuration for '
+    "insecure settings, on the merged include tree. -h, --help show this help message and exit --version show program's "
+    'version number and exit Target: path config file or directory to scan --docker CONTAINER audit the config of this '
+    'running container (nginx -T, or docker cp of /etc/nginx) --local run `nginx -T` on this host and audit the merged '
+    "config --dump FILE audit saved `nginx -T` output ('-' for stdin) Output: --json output findings as JSON instead of "
+    'text -q, --quiet print nothing on stdout (exit code only) --min-severity {HIGH,MEDIUM,LOW,INFO} only show findings '
+    'at or above this severity, in any case (default INFO) Failing: --fail-on {high,medium,low,never} exit 1 when a '
+    'finding is at or above this severity; never = always exit 0 for findings (default high). Examples: $ '
+    'nginx-config-auditor /etc/nginx/nginx.conf $ sudo nginx-config-auditor --local --min-severity medium $ nginx -T | '
+    'nginx-config-auditor --dump - $ nginx-config-auditor /etc/nginx/ --fail-on medium Failing: --fail-on high (the '
+    'default) exits 1 when a HIGH finding exists, medium when a MEDIUM or HIGH one does, low for LOW and above, never '
+    'always exits 0 for findings. INFO findings never fail. --min-severity only filters the output, the exit code looks '
+    'at every finding. Exit codes: 0 no finding at or above --fail-on 1 at least one finding at or above --fail-on 2 '
+    'usage or input error: nothing to scan, parse error, or `nginx -T` or docker failed (legacy code, kept for existing '
+    'scripts) 3 unexpected error'),
  'inc_findings': [['/etc/nginx/nginx.conf', 2, 'INFO', 'include_missing',
                    'include missing.conf matches no file (nginx -t would fail)']],
  'inc_read': ['/etc/nginx/nginx.conf', '/etc/nginx/conf.d/a.conf', '/etc/nginx/conf.d/b.conf', '/etc/nginx/common.conf',
