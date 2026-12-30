@@ -1,0 +1,9 @@
+# nginx-config-auditor: mutants no user can tell from the original (the shared block's are in mutation-equivalent-errant.txt).
+# The incremental mutation gate reads every ci/mutation-equivalent*.txt as known survivors. Format: <mutmut key> # reason
+nginx_config_auditor.x_build_parser__mutmut_7 # dropping help_on_empty=True: it is ErrantParser's default (kwargs.pop("help_on_empty", True))
+nginx_config_auditor.x_build_parser__mutmut_133 # --min-severity default "INFO" -> "info": argparse runs a string default through type=str.upper, both give "INFO"
+nginx_config_auditor.x_build_parser__mutmut_148 # dropping what="a finding" from errant_add_fail_on: it is that function's default, the help text is identical
+nginx_config_auditor.x__main__mutmut_101 # `files == [] and findings is None` -> `or`: scan_paths returns ([], None) or (non-empty files, a list), never one without the other
+nginx_config_auditor.x__main__mutmut_9 # ap.fail(msg, None): a missing todo falls back to the default hint "run `<prog> --help`", the same text
+nginx_config_auditor.x__main__mutmut_11 # ap.fail(msg) without the todo: the same default hint, the same text
+nginx_config_auditor.x__main__mutmut_47 # the prefix "nginx" -> "NGINX" is only used for its length (slicing it off the path), both are 5 characters
